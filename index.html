@@ -1,13 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>My Image</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAMILIA 2026 – Programme | Holy Family School, Nuta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#150f1c; --plum:#24172d; --maroon:#8c1d2c; --gold:#c9a24a; --ivory:#f3ece0; --mute:#a99fb0;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ivory);font-family:var(--sans);line-height:1.5;overflow-x:hidden}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 20px;
+  background:radial-gradient(ellipse at 50% 35%,#3a1424 0%,var(--night) 65%)}
+.globe{position:absolute;width:min(92vw,720px);aspect-ratio:1;top:50%;left:50%;translate:-50% -50%;opacity:.5;pointer-events:none}
+.globe svg{width:100%;height:100%;overflow:visible}
+.globe .spin{transform-origin:50% 50%;animation:spin 60s linear infinite}
+.globe .spin2{transform-origin:50% 50%;animation:spin 90s linear infinite reverse}
+.globe .gate{animation:open 6s ease-out 0.4s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes open{from{stroke-dasharray:0 1000;opacity:0}to{stroke-dasharray:6 8;opacity:1}}
+.hero-in{position:relative;z-index:2;max-width:640px}
+.logo{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:#fff;padding:5px;
+  box-shadow:0 0 0 2px var(--gold),0 0 40px rgba(201,162,74,.35);display:grid;place-items:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.school{font-weight:800;font-size:clamp(.95rem,2.6vw,1.15rem);letter-spacing:.14em;text-transform:uppercase}
+.affil{color:var(--mute);font-size:.82rem;margin-top:4px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(3.4rem,15vw,8rem);line-height:.95;margin:28px 0 10px;
+  background:linear-gradient(100deg,var(--ivory) 20%,var(--gold) 50%,var(--ivory) 80%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.theme{font-family:var(--serif);font-size:clamp(1.3rem,4vw,1.9rem);font-style:italic;color:var(--gold)}
+.sub{color:var(--mute);margin-top:10px;font-size:.95rem}
+.cta{display:inline-block;margin-top:34px;padding:12px 28px;border:1px solid var(--gold);border-radius:99px;color:var(--ivory);
+  text-decoration:none;font-weight:600;transition:background .3s,color .3s}
+.cta:hover,.cta:focus-visible{background:var(--gold);color:var(--night);outline:none}
+
+/* ---------- Programme ---------- */
+main{max-width:760px;margin:0 auto;padding:80px 20px 40px}
+.intro{text-align:center;margin-bottom:56px}
+.intro h2{font-family:var(--serif);font-size:clamp(2rem,6vw,3rem)}
+.intro p{color:var(--mute);margin-top:6px;font-size:.92rem}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold),var(--maroon))}
+.dot{position:absolute;left:3px;width:14px;height:14px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 6px rgba(201,162,74,.2),0 0 18px var(--gold);top:0;transition:top .5s cubic-bezier(.3,.8,.3,1);z-index:3}
+.sec{margin:44px 0 10px;display:flex;align-items:baseline;gap:14px}
+.sec:first-of-type{margin-top:0}
+.sec b{font-family:var(--serif);font-size:2.3rem;color:var(--maroon);line-height:1;min-width:2.6rem;
+  -webkit-text-stroke:1px var(--gold);color:transparent}
+.sec span{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;color:var(--gold)}
+.row{display:grid;grid-template-columns:4.2rem 1fr auto;align-items:center;gap:12px;padding:14px 14px;margin:4px 0;
+  border-radius:12px;transition:background .3s,transform .3s}
+.row:hover{background:var(--plum);transform:translateX(4px)}
+.row.on{background:linear-gradient(90deg,rgba(140,29,44,.55),rgba(36,23,45,.4))}
+.t{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1;color:var(--ivory)}
+.t small{display:block;font-family:var(--sans);font-size:.62rem;font-weight:600;color:var(--mute);letter-spacing:.06em}
+.n{font-weight:600;font-size:1.02rem}
+.n em{display:block;font-style:normal;color:var(--mute);font-size:.76rem;font-weight:400}
+.d{font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:99px;border:1px solid rgba(201,162,74,.5);color:var(--gold);white-space:nowrap}
+.total{margin:56px 0 0;padding:26px;text-align:center;border:1px dashed var(--gold);border-radius:16px;background:var(--plum)}
+.total strong{font-family:var(--serif);font-size:3rem;color:var(--gold);display:block;line-height:1}
+.total p{color:var(--mute);font-size:.85rem;margin-top:8px}
+footer{text-align:center;padding:64px 20px 56px;color:var(--mute)}
+footer .tag{font-family:var(--serif);font-size:1.5rem;color:var(--ivory);font-style:italic}
+footer small{display:block;margin-top:8px;letter-spacing:.2em;text-transform:uppercase;font-size:.7rem}
+
+@media (max-width:520px){.row{grid-template-columns:3.4rem 1fr auto;padding:12px 8px}.t{font-size:1.4rem}.n{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000}.globe,.dot,.cta{display:none}.hero{min-height:0;background:none}
+  h1{color:var(--maroon);background:none;-webkit-text-fill-color:var(--maroon)}.row.on,.row:hover{background:none}.total{background:none}
+  .t,.n,.school{color:#000}}
+</style>
 </head>
 <body>
 
-    <!-- Replace 'photo.jpg' with your image file name or URL -->
-    <img src="image1.jpg" alt="A description of the image" width="400">
+<header class="hero">
+  <div class="globe" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none" stroke="#c9a24a" stroke-width=".8">
+      <g class="spin">
+        <circle cx="200" cy="200" r="150"/>
+        <ellipse cx="200" cy="200" rx="150" ry="55"/>
+        <ellipse cx="200" cy="200" rx="150" ry="105"/>
+        <ellipse cx="200" cy="200" rx="55" ry="150"/>
+        <ellipse cx="200" cy="200" rx="105" ry="150"/>
+        <line x1="50" y1="200" x2="350" y2="200"/><line x1="200" y1="50" x2="200" y2="350"/>
+      </g>
+      <g class="spin2"><circle class="gate" cx="200" cy="200" r="185" stroke="#8c1d2c" stroke-width="2.5"/>
+        <circle cx="200" cy="200" r="198" stroke-dasharray="1 9"/></g>
+    </svg>
+  </div>
+  <div class="hero-in">
+    <!-- LOGO: save the school logo in the same folder as "logo.png". If it is missing, the HF monogram shows instead. -->
+    <div class="logo">
+      <img src="image1.jpg" alt="Holy Family School logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'HF',style:'font:700 2rem Georgia,serif;color:#8c1d2c'}))">
+    </div>
+    <div class="school">Holy Family School, Nuta</div>
+    <div class="affil">Affiliated to CISCE (WB-438)</div>
+    <h1>FAMILIA 2026</h1>
+    <div class="theme">Beyond Borders</div>
+    <p class="sub">Annual Day Celebration &nbsp;·&nbsp; An evening of talent, culture, creativity and celebration</p>
+    <a class="cta" href="#programme">View the programme</a>
+  </div>
+</header>
 
+<main id="programme">
+  <div class="intro">
+    <h2>The Programme</h2>
+    <p>Start times are counted in minutes from the Lamp Lighting.</p>
+  </div>
+  <div class="tl" id="tl"><div class="dot" id="dot"></div></div>
+  <div class="total"><strong>126 min</strong><p>Total performance time. Anchoring links and stage changes are in addition.</p></div>
+</main>
+
+<footer>
+  <div class="tag">Let the celebration begin!</div>
+  <small>Celebrating togetherness</small>
+</footer>
+
+<script>
+const S=[
+["I","The Opening Ceremony",[["Lamp Lighting",4],["Choir Hymn with Candles",3],["Prayer Dance",4],["Felicitation",4],["Welcome Speech",3]]],
+["II","Little Stars",[["KG I Dance",4],["Go As You Like",4],["KG II Group Dance",4],["Classes I & II Dance",4],["Annual Report",5],["Karate Demonstration",5]]],
+["III","Culture & Stories",[["Drama",10],["Bengali Folk Dance",4],["Recitation (Narration)",3],["Creative Dance",4],["Chief Guest's Address",5],["Basketball Dance",3]]],
+["IV","The High-Energy Showcase",[["Mime Show",5],["Qawwali",4],["Yoga Presentation",4],["Tribal Dance",4],["Grand Tableau",12],["Crib Unveiling and Carol",5],["Western Dance",4]]],
+["V","The Grand Finale",[["Vote of Thanks",3],["Ramp Walk",10],["School Anthem",2]]]
+];
+const tl=document.getElementById('tl'),dot=document.getElementById('dot');
+let t=0,k=1;
+S.forEach(([r,name,items])=>{
+  const h=document.createElement('div');h.className='sec';
+  h.innerHTML=`<b>${r}</b><span>${name}</span>`;tl.appendChild(h);
+  items.forEach(([n,d])=>{
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML=`<div class="t">${t}<small>MIN</small></div><div class="n">${n}<em>Item ${String(k).padStart(2,'0')}</em></div><div class="d">${d} min</div>`;
+    tl.appendChild(row);t+=d;k++;
+  });
+});
+const rows=[...tl.querySelectorAll('.row')];
+function track(){
+  const mid=innerHeight*0.45;let best=null,bd=1e9;
+  rows.forEach(r=>{const b=r.getBoundingClientRect(),c=b.top+b.height/2,x=Math.abs(c-mid);if(x<bd){bd=x;best=r}});
+  rows.forEach(r=>r.classList.toggle('on',r===best));
+  if(best)dot.style.top=(best.offsetTop+best.offsetHeight/2-7)+'px';
+}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
+</script>
 </body>
 </html>
