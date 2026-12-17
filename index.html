@@ -55,23 +55,23 @@ main{max-width:760px;margin:0 auto;padding:80px 20px 40px}
 .sec b{font-family:var(--serif);font-size:2.3rem;color:var(--maroon);line-height:1;min-width:2.6rem;
   -webkit-text-stroke:1px var(--gold);color:transparent}
 .sec span{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;color:var(--gold)}
-.row{display:grid;grid-template-columns:4.2rem 1fr auto;align-items:center;gap:12px;padding:14px 14px;margin:4px 0;
+.row{display:grid;grid-template-columns:5.6rem 1fr auto;align-items:center;gap:12px;padding:14px 14px;margin:4px 0;
   border-radius:12px;transition:background .3s,transform .3s}
 .row:hover{background:var(--plum);transform:translateX(4px)}
 .row.on{background:linear-gradient(90deg,rgba(140,29,44,.55),rgba(36,23,45,.4))}
-.t{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1;color:var(--ivory)}
-.t small{display:block;font-family:var(--sans);font-size:.62rem;font-weight:600;color:var(--mute);letter-spacing:.06em}
+.t{font-family:var(--serif);font-size:1.45rem;font-weight:700;line-height:1;color:var(--ivory)}
+.t small{font-family:var(--sans);font-size:.66rem;font-weight:600;color:var(--mute);margin-left:3px}.t small+small{display:block;margin:2px 0 0}
 .n{font-weight:600;font-size:1.02rem}
 .n em{display:block;font-style:normal;color:var(--mute);font-size:.76rem;font-weight:400}
 .d{font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:99px;border:1px solid rgba(201,162,74,.5);color:var(--gold);white-space:nowrap}
 .total{margin:56px 0 0;padding:26px;text-align:center;border:1px dashed var(--gold);border-radius:16px;background:var(--plum)}
-.total strong{font-family:var(--serif);font-size:3rem;color:var(--gold);display:block;line-height:1}
+.total strong{font-family:var(--serif);font-size:2.4rem;color:var(--gold);display:block;line-height:1}
 .total p{color:var(--mute);font-size:.85rem;margin-top:8px}
 footer{text-align:center;padding:64px 20px 56px;color:var(--mute)}
 footer .tag{font-family:var(--serif);font-size:1.5rem;color:var(--ivory);font-style:italic}
 footer small{display:block;margin-top:8px;letter-spacing:.2em;text-transform:uppercase;font-size:.7rem}
 
-@media (max-width:520px){.row{grid-template-columns:3.4rem 1fr auto;padding:12px 8px}.t{font-size:1.4rem}.n{font-size:.95rem}}
+@media (max-width:520px){.row{grid-template-columns:4.8rem 1fr;padding:12px 8px}.d{grid-column:2;justify-self:start}.t{font-size:1.25rem}.n{font-size:.95rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff;color:#000}.globe,.dot,.cta{display:none}.hero{min-height:0;background:none}
   h1{color:var(--maroon);background:none;-webkit-text-fill-color:var(--maroon)}.row.on,.row:hover{background:none}.total{background:none}
@@ -112,10 +112,10 @@ footer small{display:block;margin-top:8px;letter-spacing:.2em;text-transform:upp
 <main id="programme">
   <div class="intro">
     <h2>The Programme</h2>
-    <p>Start times are counted in minutes from the Lamp Lighting.</p>
+    <p>Start times are counted from the Lamp Lighting, in hours, minutes and seconds.</p>
   </div>
   <div class="tl" id="tl"><div class="dot" id="dot"></div></div>
-  <div class="total"><strong>126 min</strong><p>Total performance time. Anchoring links and stage changes are in addition.</p></div>
+  <div class="total"><strong>2 hr 07 min 12 sec</strong><p>Total performance time. Anchoring links and stage changes are in addition.</p></div>
 </main>
 
 <footer>
@@ -125,12 +125,14 @@ footer small{display:block;margin-top:8px;letter-spacing:.2em;text-transform:upp
 
 <script>
 const S=[
-["I","The Opening Ceremony",[["Lamp Lighting",4],["Choir Hymn with Candles",3],["Prayer Dance",4],["Felicitation",4],["Welcome Speech",3]]],
-["II","Little Stars",[["KG I Dance",4],["Go As You Like",4],["KG II Group Dance",4],["Classes I & II Dance",4],["Annual Report",5],["Karate Demonstration",5]]],
-["III","Culture & Stories",[["Drama",10],["Bengali Folk Dance",4],["Recitation (Narration)",3],["Creative Dance",4],["Chief Guest's Address",5],["Basketball Dance",3]]],
-["IV","The High-Energy Showcase",[["Mime Show",5],["Qawwali",4],["Yoga Presentation",4],["Tribal Dance",4],["Grand Tableau",12],["Crib Unveiling and Carol",5],["Western Dance",4]]],
-["V","The Grand Finale",[["Vote of Thanks",3],["Ramp Walk",10],["School Anthem",2]]]
+["I","The Opening Ceremony",[["Lamp Lighting",60],["Choir Hymn with Candles",210],["Prayer Dance",240],["Felicitation",120],["Welcome Speech",120]]],
+["II","Little Stars",[["KG I Dance",129],["Go As You Like",88],["KG II Group Dance",187],["Classes I & II Dance",258],["Karate Demonstration",420]]],
+["III","Culture & Stories",[["Drama",900],["Bengali Folk Dance",236],["Recitation (Narration)",299],["Creative Dance",177],["Chief Guest's Address",180],["Basketball Dance",186]]],
+["IV","The High-Energy Showcase",[["Mime Show",329],["Qawwali",412],["Yoga Presentation",480],["Tribal Dance",302],["Grand Tableau",780],["Crib Unveiling and Carol",420],["Western Dance",259]]],
+["V","The Grand Finale",[["Vote of Thanks",120],["Ramp Walk",600],["School Anthem",120]]]
 ];
+const p2=x=>String(x).padStart(2,'0');
+function fm(x){const hr=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (hr?hr+' hr '+p2(m):m)+' min '+p2(s)+' sec'}
 const tl=document.getElementById('tl'),dot=document.getElementById('dot');
 let t=0,k=1;
 S.forEach(([r,name,items])=>{
@@ -138,7 +140,8 @@ S.forEach(([r,name,items])=>{
   h.innerHTML=`<b>${r}</b><span>${name}</span>`;tl.appendChild(h);
   items.forEach(([n,d])=>{
     const row=document.createElement('div');row.className='row';
-    row.innerHTML=`<div class="t">${t}<small>MIN</small></div><div class="n">${n}<em>Item ${String(k).padStart(2,'0')}</em></div><div class="d">${d} min</div>`;
+    const hr=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+    row.innerHTML=`<div class="t">${hr?hr+' hr '+p2(m):m}<small>min</small><small>${p2(s)} sec</small></div><div class="n">${n}<em>Item ${p2(k)}</em></div><div class="d">${fm(d)}</div>`;
     tl.appendChild(row);t+=d;k++;
   });
 });
